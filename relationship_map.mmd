@@ -1,0 +1,11 @@
+flowchart LR
+  college[college\nCollegeID PK] -->|1:N| department[department\nDeptID PK\nCollegeID FK]
+  department -->|1:N| student[student\nStudID PK\nDeptID FK]
+  department -->|1:N| instructor[instructor\nInstID PK\nDeptID FK]
+  department -->|1:1 via UNIQUE| head[HeadID FK]
+  instructor --> head
+  student -->|M:N through| enrollment[enrollment\nStudID + SectionID PK]
+  section[section\nSectionID PK\nCourseCode FK] --> enrollment
+  course[course\nCourseCode PK] --> section
+  course -->|recursive| prerequisite[prerequisite\nCourseCode + PrereqCode PK]
+  student -->|weak entity| studentphone[studentphone\nStudID + Phone PK]
