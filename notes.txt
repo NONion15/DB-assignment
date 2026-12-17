@@ -1,1 +1,3 @@
 2026-12-13: Starting GitHub daily streak.
+
+- 2026-12-17: reviewed schema notes.
